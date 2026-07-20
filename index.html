@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webinar Codifica - Inscrição</title>
+    <!-- Link para o CSS externo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Cabeçalho com o nome do projeto -->
+    <header>
+        <div class="logo">CodificaEdu</div>
+    </header>
+
+    <main>
+        <!-- Seção Principal / Hero com Slogan e Botão de Ação -->
+        <section class="hero">
+            <h1>Domine o Desenvolvimento Web do Zero</h1>
+            <p>Inscreva-se no nosso webinar exclusivo e aprenda a construir aplicações modernas consumindo APIs reais.</p>
+            <button id="btn-cta">Garantir Minha Vaga</button>
+        </section>
+
+        <!-- Seção do ViaCep (Consumo de API de forma simples) -->
+        <section class="cep-container">
+            <h2>Confirme sua Região</h2>
+            <p>Insira seu CEP para validar a disponibilidade do certificado físico na sua localidade.</p>
+            <div class="form-group-cep">
+                <input type="text" id="cep" placeholder="Digite seu CEP (ex: 60000000)" maxlength="8">
+                <button id="btn-buscar-cep">Verificar CEP</button>
+            </div>
+            <!-- Campos que serão preenchidos via JS -->
+            <div class="resultado-cep">
+                <input type="text" id="logradouro" placeholder="Rua / Logradouro" readonly>
+                <input type="text" id="bairro" placeholder="Bairro" readonly>
+                <input type="text" id="localidade" placeholder="Cidade" readonly>
+                <input type="text" id="uf" placeholder="Estado" readonly>
+            </div>
+        </section>
+
+        <!-- Seção Sobre / Contato com Formulário Simples -->
+        <section id="contato" class="contato-container">
+            <h2>Fale Conosco / Inscrição</h2>
+            <form id="form-contato">
+                <div class="form-group">
+                    <label for="nome">Nome Completo:</label>
+                    <input type="text" id="nome" required placeholder="Digite seu nome">
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail Válido:</label>
+                    <input type="email" id="email" required placeholder="seuemail@dominio.com">
+                </div>
+                <div class="form-group">
+                    <label for="mensagem">Mensagem / Observação:</label>
+                    <textarea id="mensagem" required placeholder="Deixe sua mensagem aqui..."></textarea>
+                </div>
+                <button type="submit" id="btn-enviar">Finalizar Inscrição</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 CodificaEdu. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Link para o script JavaScript no final do body para carregar o DOM corretamente -->
+    <script src="script.js"></script>
+</body>
+</html>
