@@ -111,9 +111,10 @@ if (formContato) {
 // 4. FUNÇÃO AUXILIAR PARA LIMPAR CAMPOS DO ENDEREÇO
 // ===========================================================================================================
 function limparCamposEndereco() {
-    if (inputLogradouro) inputLogradouro.value = '';
-    if (inputBairro) inputBairro.value = '';
-    if (inputLocalidade) inputLocalidade.value = '';
-    if (inputUf) inputUf.value = '';
-    if (inputLogradouro) inputLogradouro.placeholder = 'Rua / Logradouro';
+    inputLogradouro.value = '';
+    inputBairro.value = '';
+    inputLocalidade.value = '';
+    inputUf.value = '';
+    inputLogradouro.placeholder = 'Rua / Logradouro';
 }
+
