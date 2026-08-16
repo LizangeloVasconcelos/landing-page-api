@@ -1,70 +1,224 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Webinar Codifica - Inscrição</title>
-    <!-- Link para o CSS externo -->
+
+    <title>Webinar Codifica | Inscrição</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <!-- Cabeçalho com o nome do projeto -->
     <header>
-        <div class="logo">CodificaEdu</div>
+        <nav aria-label="Navegação principal">
+            <a href="/" class="logo">CodificaEdu</a>
+        </nav>
     </header>
 
     <main>
-        <!-- Seção Principal / Hero com Slogan e Botão de Ação -->
-        <section class="hero">
-            <h1>Domine o Desenvolvimento Web do Zero</h1>
-            <p>Inscreva-se no nosso webinar exclusivo e aprenda a construir aplicações modernas consumindo APIs reais.</p>
-            <button id="btn-cta">Garantir Minha Vaga</button>
+
+        <section class="hero" aria-labelledby="hero-title">
+
+            <h1 id="hero-title">
+                Domine o Desenvolvimento Web do Zero
+            </h1>
+
+            <p>
+                Inscreva-se no nosso webinar exclusivo e aprenda a construir
+                aplicações modernas consumindo APIs reais.
+            </p>
+
+            <button type="button" id="btn-cta">
+                Garantir Minha Vaga
+            </button>
+
         </section>
 
-        <!-- Seção do ViaCep (Consumo de API de forma simples) -->
-        <section class="cep-container">
-            <h2>Confirme sua Região</h2>
-            <p>Insira seu CEP para validar a disponibilidade do certificado físico na sua localidade.</p>
+
+        <section class="cep-container" aria-labelledby="cep-title">
+
+            <h2 id="cep-title">
+                Confirme sua Região
+            </h2>
+
+            <p id="mensagem-cep" aria-live="polite">
+                Insira seu CEP para validar a disponibilidade do certificado
+                físico na sua localidade.
+            </p>
+
             <div class="form-group-cep">
-                <input type="text" id="cep" placeholder="Digite seu CEP (ex: 60000000)" maxlength="8">
-                <button id="btn-buscar-cep">Verificar CEP</button>
+
+                <label for="cep">
+                    CEP
+                </label>
+
+                <input
+                    type="text"
+                    id="cep"
+                    name="cep"
+                    placeholder="Digite seu CEP"
+                    maxlength="8"
+                    inputmode="numeric"
+                    autocomplete="postal-code"
+                    aria-describedby="mensagem-cep"
+                >
+
+                <button type="button" id="btn-buscar-cep">
+                    Verificar CEP
+                </button>
+
             </div>
-            <!-- Campos que serão preenchidos via JS -->
+
+
             <div class="resultado-cep">
-                <input type="text" id="logradouro" placeholder="Rua / Logradouro" readonly>
-                <input type="text" id="bairro" placeholder="Bairro" readonly>
-                <input type="text" id="localidade" placeholder="Cidade" readonly>
-                <input type="text" id="uf" placeholder="Estado" readonly>
+
+                <div class="form-group">
+                    <label for="logradouro">
+                        Logradouro
+                    </label>
+
+                    <input
+                        type="text"
+                        id="logradouro"
+                        name="logradouro"
+                        placeholder="Rua / Logradouro"
+                        readonly
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="bairro">
+                        Bairro
+                    </label>
+
+                    <input
+                        type="text"
+                        id="bairro"
+                        name="bairro"
+                        placeholder="Bairro"
+                        readonly
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="localidade">
+                        Cidade
+                    </label>
+
+                    <input
+                        type="text"
+                        id="localidade"
+                        name="localidade"
+                        placeholder="Cidade"
+                        readonly
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="uf">
+                        Estado
+                    </label>
+
+                    <input
+                        type="text"
+                        id="uf"
+                        name="uf"
+                        placeholder="UF"
+                        readonly
+                    >
+                </div>
+
             </div>
+
+
+            <button
+                type="button"
+                id="btn-continuar-inscricao"
+                hidden
+            >
+                Continuar para inscrição
+            </button>
+
         </section>
 
-        <!-- Seção Sobre / Contato com Formulário Simples -->
-        <section id="contato" class="contato-container">
-            <h2>Fale Conosco / Inscrição</h2>
+
+        <section
+            id="contato"
+            class="contato-container"
+            aria-labelledby="contato-title"
+            hidden
+        >
+
+            <h2 id="contato-title">
+                Inscreva-se no Webinar
+            </h2>
+
             <form id="form-contato">
+
                 <div class="form-group">
-                    <label for="nome">Nome Completo:</label>
-                    <input type="text" id="nome" required placeholder="Digite seu nome">
+
+                    <label for="nome">
+                        Nome completo
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        placeholder="Digite seu nome"
+                        autocomplete="name"
+                        required
+                    >
+
                 </div>
+
+
                 <div class="form-group">
-                    <label for="email">E-mail Válido:</label>
-                    <input type="email" id="email" required placeholder="seuemail@dominio.com">
+
+                    <label for="email">
+                        E-mail
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="seuemail@dominio.com"
+                        autocomplete="email"
+                        required
+                    >
+
                 </div>
-                <div class="form-group">
-                    <label for="mensagem">Mensagem / Observação:</label>
-                    <textarea id="mensagem" required placeholder="Deixe sua mensagem aqui..."></textarea>
-                </div>
-                <button type="submit" id="btn-enviar">Finalizar Inscrição</button>
+
+
+                <button
+                    type="submit"
+                    id="btn-enviar"
+                >
+                    Finalizar Inscrição
+                </button>
+
             </form>
+
         </section>
+
     </main>
 
+
     <footer>
-        <p>&copy; 2026 CodificaEdu. Todos os direitos reservados.</p>
+
+        <p>
+            &copy; 2026 CodificaEdu. Todos os direitos reservados.
+        </p>
+
     </footer>
 
-    <!-- Link para o script JavaScript no final do body para carregar o DOM corretamente -->
+
     <script src="script.js"></script>
+
 </body>
+
 </html>
