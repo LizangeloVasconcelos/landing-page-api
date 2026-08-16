@@ -1,199 +1,291 @@
-/* ==========================================================================
-   1. RESET & CONFIGURAÇÕES GERAIS (Box Model)
-   ========================================================================== */
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box; /* Garante que padding e border não alterem o tamanho total do elemento */
+    box-sizing: border-box;
 }
 
 :root {
-    /* Paleta de Cores Harmoniosa e Profissional */
     --cor-fundo: #f4f7f6;
-    --cor-primaria: #1e293b; /* Azul escuro ardósia para textos e cabeçalho */
-    --cor-secundaria: #0284c7; /* Azul brilhante para links e botões principais */
-    --cor-destaque: #f59e0b; /* Amarelo âmbar para o CTA principal */
+    --cor-primaria: #1e293b;
+    --cor-secundaria: #0284c7;
+    --cor-secundaria-hover: #0369a1;
+    --cor-destaque: #f59e0b;
+    --cor-destaque-hover: #d97706;
     --cor-texto: #334155;
+    --cor-texto-suave: #64748b;
+    --cor-borda: #cbd5e1;
     --cor-card: #ffffff;
-    --font-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --cor-input: #f8fafc;
+    --fonte-principal: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family: var(--font-principal);
+    min-height: 100vh;
+    font-family: var(--fonte-principal);
     background-color: var(--cor-fundo);
     color: var(--cor-texto);
     line-height: 1.6;
 }
 
-/* ==========================================================================
-   2. CABEÇALHO (Flexbox)
-   ========================================================================== */
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+
+/* Header */
+
 header {
     background-color: var(--cor-primaria);
-    padding: 1.5rem 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-content: center;
+    padding: 1.25rem 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+header nav {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.logo {
     color: #ffffff;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-header .logo {
+    text-decoration: none;
     font-size: 1.5rem;
-    font-weight: bold;
-    letter-spacing: 1px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
 }
 
-/* ==========================================================================
-   3. SEÇÃO HERO / CTA (Flexbox & Alinhamento)
-   ========================================================================== */
+
+/* Hero */
+
 .hero {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    text-align: center;
+    min-height: 480px;
     padding: 5rem 2rem;
-    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #1e293b 0%,
+        #0f172a 100%
+    );
     color: #ffffff;
 }
 
 .hero h1 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
     max-width: 800px;
+    margin-bottom: 1rem;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    line-height: 1.2;
 }
 
 .hero p {
-    font-size: 1.2rem;
+    max-width: 650px;
     margin-bottom: 2rem;
-    max-width: 600px;
-    opacity: 0.9;
+    color: #e2e8f0;
+    font-size: 1.1rem;
 }
 
 #btn-cta {
-    background-color: var(--cor-destaque);
-    color: #000000;
-    font-size: 1.1rem;
-    font-weight: bold;
     padding: 1rem 2.5rem;
     border: none;
-    border-radius: 5px;
+    border-radius: 6px;
+    background-color: var(--cor-destaque);
+    color: #000000;
+    font-size: 1.05rem;
+    font-weight: 700;
     cursor: pointer;
-    transition: transform 0.2s, background-color 0.2s;
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 #btn-cta:hover {
-    background-color: #d97706;
-    transform: scale(1.05); /* Efeito suave de crescimento */
+    background-color: var(--cor-destaque-hover);
+    transform: translateY(-2px);
 }
 
-/* ==========================================================================
-   4. SEÇÕES CONTAINER (Reutilizável)
-   ========================================================================== */
-.cep-container, .contato-container {
-    background-color: var(--cor-card);
-    max-width: 650px;
-    margin: 3rem auto; /* Centraliza horizontalmente na tela */
+
+/* Cards */
+
+.cep-container,
+.contato-container {
+    width: min(650px, calc(100% - 2rem));
+    margin: 3rem auto;
     padding: 2.5rem;
+    background-color: var(--cor-card);
     border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
 h2 {
-    color: var(--cor-primaria);
     margin-bottom: 0.5rem;
+    color: var(--cor-primaria);
+    line-height: 1.3;
 }
 
-p {
-    margin-bottom: 1.5rem;
-    color: #64748b;
+.cep-container > p,
+.contato-container > p {
+    color: var(--cor-texto-suave);
 }
 
-/* ==========================================================================
-   5. FORMULÁRIOS & ELEMENTOS DE INPUT
-   ========================================================================== */
-.form-group-cep {
-    display: flex;
-    gap: 1rem; /* Espaçamento entre o input e o botão */
-    margin-bottom: 1.5rem;
-}
 
-.form-group-cep input, .form-group input, .form-group textarea {
-    width: 100%;
-    padding: 0.75rem;
-    border: 1px solid #cbd5e1;
-    border-radius: 5px;
-    font-size: 1rem;
-    outline: none;
-    transition: border-color 0.2s;
-}
+/* Formulários */
 
-.form-group-cep input:focus, .form-group input:focus, .form-group textarea:focus {
-    border-color: var(--cor-secundaria);
-}
-
-#btn-buscar-cep, #btn-enviar {
-    background-color: var(--cor-secundaria);
-    color: #ffffff;
-    font-weight: bold;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-#btn-buscar-cep {
-    padding: 0 1.5rem;
-}
-
-#btn-buscar-cep:hover, #btn-enviar:hover {
-    background-color: #0369a1;
-}
-
-/* Grid ou Flex para os inputs desabilitados do ViaCep */
-.resultado-cep {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-}
-
-.resultado-cep input {
-    background-color: #f8fafc;
-    color: #64748b;
-    cursor: not-allowed;
-}
-
-/* Formulário de Contato tradicional */
 .form-group {
     margin-bottom: 1.25rem;
 }
 
-.form-group label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 500;
+.form-group label,
+.form-group-cep label {
+    grid-column: 1 / -1;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group-cep input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 5px;
+    background-color: #ffffff;
+    color: var(--cor-texto);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group-cep input:focus {
+    border-color: var(--cor-secundaria);
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
 }
 
 .form-group textarea {
-    height: 120px;
+    min-height: 120px;
     resize: vertical;
 }
+
+
+/* Consulta de CEP */
+
+.form-group-cep {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1.5rem;
+}
+
+#btn-buscar-cep,
+#btn-enviar {
+    border: none;
+    border-radius: 5px;
+    background-color: var(--cor-secundaria);
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#btn-buscar-cep {
+    grid-column: 2;
+    align-self: stretch;
+    padding: 0 1.5rem;
+}
+
+#btn-buscar-cep:hover,
+#btn-enviar:hover {
+    background-color: var(--cor-secundaria-hover);
+}
+
+#btn-buscar-cep:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.resultado-cep {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.resultado-cep input {
+    background-color: var(--cor-input);
+    color: var(--cor-texto-suave);
+    cursor: not-allowed;
+}
+
+
+/* Botão do formulário */
 
 #btn-enviar {
     width: 100%;
     padding: 1rem;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
 }
 
-/* ==========================================================================
-   6. RODAPÉ (Footer)
-   ========================================================================== */
+
+/* Acessibilidade */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(2, 132, 199, 0.35);
+    outline-offset: 2px;
+}
+
+
+/* Footer */
+
 footer {
+    margin-top: 4rem;
+    padding: 2rem;
     background-color: var(--cor-primaria);
     color: #94a3b8;
     text-align: center;
-    padding: 2rem;
-    margin-top: 4rem;
     font-size: 0.9rem;
+}
+
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+    header {
+        padding: 1rem;
+    }
+
+    .hero {
+        min-height: 420px;
+        padding: 4rem 1.25rem;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .cep-container,
+    .contato-container {
+        width: calc(100% - 1.5rem);
+        margin: 2rem auto;
+        padding: 1.5rem;
+    }
+
+    .form-group-cep {
+        grid-template-columns: 1fr;
+    }
+
+    #btn-buscar-cep {
+        grid-column: 1;
+        width: 100%;
+        padding: 0.75rem 1rem;
+    }
 }
